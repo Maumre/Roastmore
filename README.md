@@ -128,7 +128,37 @@ The prototype must be supervised during operation. Electrical and thermal protec
 └── data/            # Roast profiles and anonymized test recordings
 ```
 
-These directories are proposed and may not exist yet.
+The repository now includes a simulation-only firmware starter, native tests and initial design documents. Physical hardware integration is pending.
+
+## Quick start
+
+Run the platform-independent C++ tests on Linux or macOS with a C++ compiler:
+
+```bash
+bash tests/run.sh
+```
+
+To build the ESP32 simulation using PlatformIO:
+
+```bash
+pio run -d firmware
+```
+
+The `esp32dev` board is a provisional development target. If you have a matching board, the simulation may be uploaded using `pio run -d firmware -t upload`, with no heater or blower connected. Open the serial monitor at 115200 baud with `pio device monitor -d firmware`.
+
+| Serial command | Action in simulator |
+| --- | --- |
+| `s` | Start roast |
+| `x` | Stop and cool |
+| `c` | Manually mark first crack |
+| `p` | Inject one synthetic acoustic impulse; repeat at 150 ms or greater spacing, four within five seconds |
+| `a` | Toggle simulated airflow blockage |
+| `v` | Toggle simulated sensor fault |
+| `r` | Request fault reset after cooling and restoring valid readings |
+
+The simulator uses no physical actuator GPIO. Its temperature limits, PID gains, and timings are illustrative values, not hardware operating limits. The touchscreen and raw microphone acquisition are interfaces or planned modules, not implemented drivers.
+
+See [architecture](docs/architecture.md), [hardware planning](hardware/README.md), [touchscreen concept](docs/touchscreen.md) and [test strategy](docs/testing.md).
 
 ## Development roadmap
 
@@ -139,8 +169,10 @@ These directories are proposed and may not exist yet.
 - [ ] Implement and validate heater control and fault shutdown.
 - [ ] Develop the touchscreen interface.
 - [ ] Build and test the roasting chamber and chaff collection.
-- [ ] Implement roast profiles and temperature logging.
-- [ ] Collect acoustic data and develop first-crack detection.
+- [x] Implement basic simulated temperature logging and fixed-setpoint roast control.
+- [ ] Implement time-dependent roast profiles and persistent logging.
+- [x] Implement initial feature-level first-crack heuristic and synthetic tests.
+- [ ] Collect acoustic data, implement audio acquisition and validate first-crack detection.
 - [ ] Validate the complete system, including failure scenarios.
 - [ ] Publish CAD files, schematics, bill of materials and build instructions.
 

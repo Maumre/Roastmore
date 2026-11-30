@@ -1,0 +1,15 @@
+ID,Component,Quantity,Candidate,Status
+H01,Controller,1,ESP32 development board,Provisional
+H02,Blower,1,TBD,Open
+H03,Air heater,1,TBD,Open
+H04,Solid-state relay,1,TBD,Open
+H05,Temperature sensor,1,Thermocouple candidate,Open
+H06,Temperature sensor interface,1,TBD,Open
+H07,Touchscreen,1,TBD,Open
+H08,Microphone,1,Digital MEMS candidate,Open
+H09,Airflow proof sensor,1,TBD,Open
+H10,Independent thermal cutoff,1,TBD,Open
+H11,Independent heater disconnect,1,TBD,Open
+H12,Roasting chamber,1,TBD,Open
+H13,Chaff collector,1,TBD,Open
+H14,Electrical protection and enclosure,TBD,TBD,Open

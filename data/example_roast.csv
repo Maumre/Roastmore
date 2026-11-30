@@ -1,0 +1,10 @@
+ms,state,temperature_c,target_c,heater_request,ror_c_min,first_crack
+0,idle,22,195,0,0,0
+2000,airflow_check,22,195,0,0,0
+30000,roasting,95,195,1,130,0
+90000,roasting,179,195,0.78,34,0
+180000,roasting,195,195,0.65,0,0
+300000,roasting,195,195,0.65,0,1
+482000,cooling,195,195,0,0,1
+540000,cooling,35,195,0,-12,1
+541000,complete,34,195,0,-9,1
